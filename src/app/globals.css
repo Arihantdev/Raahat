@@ -1,26 +1,44 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --navy: #0f2a43;
+  --ink: #1b2b3c;
+  --mute: #52606f;
+  --bg: #f4f6f9;
+  --bg2: #e9eef4;
+  --card: #fcfdfe;
+  --line: #d3dbe5;
+  --teal: #0b6670;
+  --teal-t: #e1f0f2;
+  --amber: #d9922b;
+  --amber-t: #fbefd9;
+  --amber-ink: #7a4e08;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-navy: var(--navy);
+  --color-ink: var(--ink);
+  --color-mute: var(--mute);
+  --color-bg: var(--bg);
+  --color-bg2: var(--bg2);
+  --color-card: var(--card);
+  --color-line: var(--line);
+  --color-teal: var(--teal);
+  --color-teal-t: var(--teal-t);
+  --color-amber: var(--amber);
+  --color-amber-t: var(--amber-t);
+  --color-amber-ink: var(--amber-ink);
+  --font-sans: var(--font-inter), var(--font-deva), system-ui, sans-serif;
+  --font-display: var(--font-grotesk), var(--font-deva), system-ui, sans-serif;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+}
+
+:focus-visible {
+  outline: 3px solid var(--amber);
+  outline-offset: 2px;
 }
