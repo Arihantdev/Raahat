@@ -4,7 +4,7 @@ import { type Facts, inr } from "@/lib/facts";
 import { allowedFrom, numbersOk } from "@/lib/guard";
 import { geminiJson } from "./gemini-json";
 
-const BANNED = /\b(guarantee[sd]?|definitely|certainly|for sure|will be (?:released|unfrozen|refunded)|you will get)\b|गारंटी|पक्का|ज़रूर मिलेगा|निश्चित रूप से/i;
+const BANNED = /\b(guarantee[sd]?|definitely|certainly|for sure|temporary|temporarily|short-lived|will be (?:released|unfrozen|refunded)|you will get)\b|अस्थायी|गारंटी|पक्का|ज़रूर मिलेगा|निश्चित रूप से/i;
 const HAS_DEVA = /[\u0900-\u097F]/;
 
 /** Text is acceptable only if it is in the right language, makes no promises and invents no numbers. */
@@ -26,6 +26,7 @@ const COMMON_RULES = `Rules:
 - Do not number your points and do not use lists inside a sentence.
 - Use only the facts given. Never invent a number, date, name, law, court or outcome.
 - Do not say whether the person is guilty or innocent. Do not promise or predict any result.
+- Do not say how long the freeze will last or call it temporary: that is not known.
 - This is guidance, not legal advice.`;
 
 /* ---------- Explanation ---------- */

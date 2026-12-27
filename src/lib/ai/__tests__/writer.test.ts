@@ -29,6 +29,10 @@ describe("aiExplain guard", () => {
     const bad = { ...goodEn, points: [...goodEn.points, "Your account will be unfrozen."] };
     expect(await aiExplain(facts, "en", say(bad))).toBeNull();
   });
+  it("rejects calling the freeze temporary", async () => {
+    const bad = { ...goodEn, points: [...goodEn.points, "A freeze is a temporary step."] };
+    expect(await aiExplain(facts, "en", say(bad))).toBeNull();
+  });
   it("rejects wrong language", async () => {
     expect(await aiExplain(facts, "hi", say(goodEn))).toBeNull();
   });
