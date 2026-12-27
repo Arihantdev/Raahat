@@ -5,11 +5,24 @@ import { useSearchParams } from "next/navigation";
 import { useLang } from "@/components/LangProvider";
 import type { Key } from "@/lib/i18n";
 import type { Extracted } from "@/lib/extract/schema";
+import { ExplainStep } from "@/components/steps/ExplainStep";
+import { PrepareStep } from "@/components/steps/PrepareStep";
+import { ApplyStep, type ApplyState } from "@/components/steps/ApplyStep";
+import { todayIST } from "@/lib/rules";
 import { prepareFile, PrepareError, type PreparedFile } from "@/lib/client/prepare";
 import { EMPTY_FORM, fromExtracted, fromSample, problems, type FieldKey, type FormFields } from "@/lib/form";
 
 const STEPS: Key[] = ["step_upload", "step_confirm", "step_understand", "step_prepare", "step_apply"];
 const MAX_FILES = 4;
+
+const BLANK_APPLY: ApplyState = { name: "", branch: "", notes: "", statement: "" };
+// Made-up demo person and story, so a sample run is one click.
+const SAMPLE_APPLY: ApplyState = {
+  name: "Sample Customer",
+  branch: "Sample Branch",
+  notes: "I sold my old phone through an online advertisement. The buyer paid by UPI and I sent the phone by courier.",
+  statement: "",
+};
 
 const API_ERRORS: Record<string, Key> = {
   rate_limited: "err_rate",
@@ -31,11 +44,15 @@ export function Wizard() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<Key | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  const [applyDate, setApplyDate] = useState(() => todayIST());
+  const [checked, setChecked] = useState<Record<string, boolean>>({});
+  const [apply, setApply] = useState<ApplyState>(startWithSample ? SAMPLE_APPLY : BLANK_APPLY);
 
   const bad = problems(form);
 
   const loadSample = () => {
     setForm(fromSample());
+    setApply(SAMPLE_APPLY);
     setIsSample(true);
     setReadDone(false);
     setError(null);
@@ -262,24 +279,11 @@ export function Wizard() {
           </>
         )}
 
-        {step === 2 && (
-          <>
-            <h2 className="font-display text-xl font-semibold text-navy">{t("understand_title")}</h2>
-            <p className="mt-3 text-mute">{t("understand_soon")}</p>
-          </>
-        )}
+        {step === 2 && <ExplainStep form={form} />}
         {step === 3 && (
-          <>
-            <h2 className="font-display text-xl font-semibold text-navy">{t("prepare_title")}</h2>
-            <p className="mt-3 text-mute">{t("prepare_soon")}</p>
-          </>
+          <PrepareStep form={form} applyDate={applyDate} setApplyDate={setApplyDate} checked={checked} setChecked={setChecked} />
         )}
-        {step === 4 && (
-          <>
-            <h2 className="font-display text-xl font-semibold text-navy">{t("apply_title")}</h2>
-            <p className="mt-3 text-mute">{t("apply_soon")}</p>
-          </>
-        )}
+        {step === 4 && <ApplyStep form={form} applyDate={applyDate} state={apply} setState={setApply} />}
       </section>
 
       <div className="mt-5 flex justify-between">
@@ -291,11 +295,11 @@ export function Wizard() {
         >
           {t("back")}
         </button>
-        {step > 0 && (
+        {step > 0 && step < STEPS.length - 1 && (
           <button
             type="button"
             onClick={() => setStep((s) => Math.min(STEPS.length - 1, s + 1))}
-            disabled={step === STEPS.length - 1 || (step === 1 && bad.length > 0)}
+            disabled={step === 1 && bad.length > 0}
             className="rounded-lg bg-teal px-5 py-2 font-semibold text-white hover:bg-navy disabled:opacity-40"
           >
             {t("next")}
